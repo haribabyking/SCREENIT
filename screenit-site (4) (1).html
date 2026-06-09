@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Screenit | AI Powered Interview as a Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAF6;
+  --bg-2:#F1F2EC;
+  --ink:#0F1411;
+  --ink-soft:#3A423C;
+  --muted:#6B736C;
+  --line:#E2E3DA;
+  --card:#FFFFFF;
+  --accent:#5617eb;
+  --accent-deep:#2a0a78;
+  --accent-mid:#5617eb;
+  --ring:rgba(86,23,235,.18);
+  --shadow:0 1px 2px rgba(15,20,17,.04),0 12px 40px -12px rgba(15,20,17,.12);
+  --shadow-lg:0 30px 80px -30px rgba(15,20,17,.30);
+  --radius:22px;
+  --radius-sm:14px;
+  --maxw:1180px;
+  --display:"Bricolage Grotesque",serif;
+  --body:"Hanken Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;line-height:1.04;letter-spacing:-.02em}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent-mid);
+}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent-mid)}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:var(--body);font-weight:600;font-size:15px;
+  padding:13px 22px;border-radius:999px;cursor:pointer;border:1px solid transparent;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s,color .25s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(15,20,17,.5)}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px rgba(86,23,235,.55)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-2px)}
+.btn svg{width:17px;height:17px}
+
+/* ===== NAV ===== */
+header.nav{
+  position:sticky;top:0;z-index:60;
+  backdrop-filter:saturate(160%) blur(14px);
+  background:rgba(250,250,246,.82);
+  border-bottom:1px solid transparent;
+  transition:border-color .3s,background .3s;
+}
+header.nav.scrolled{border-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.03em}
+.logo .mark{
+  width:30px;height:30px;border-radius:9px;
+  background:var(--ink);position:relative;display:grid;place-items:center;
+}
+.logo .mark::after{content:"";width:12px;height:12px;border-radius:3px;background:var(--accent);transform:rotate(45deg)}
+.nav-menu{display:flex;align-items:center;gap:6px}
+.nav-item{position:relative}
+.nav-link{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:9px 14px;border-radius:10px;font-weight:500;font-size:15px;color:var(--ink-soft);
+  cursor:pointer;transition:color .2s,background .2s;
+}
+.nav-link:hover{color:var(--ink);background:var(--bg-2)}
+.nav-link svg{width:13px;height:13px;opacity:.6;transition:transform .25s}
+.nav-item:hover .nav-link svg{transform:rotate(180deg)}
+.dropdown{
+  position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(8px);
+  background:var(--card);border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow-lg);padding:10px;min-width:330px;
+  opacity:0;visibility:hidden;transition:.22s;
+}
+.nav-item:hover .dropdown{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.drop-link{display:flex;gap:13px;padding:13px;border-radius:12px;transition:background .18s}
+.drop-link:hover{background:var(--bg-2)}
+.drop-ico{flex:0 0 38px;height:38px;border-radius:10px;background:var(--bg-2);display:grid;place-items:center}
+.drop-ico svg{width:19px;height:19px;color:var(--accent-mid)}
+.drop-link b{display:block;font-size:14.5px;font-weight:600;font-family:var(--body)}
+.drop-link span{font-size:12.5px;color:var(--muted);line-height:1.4}
+.nav-cta{display:flex;align-items:center;gap:12px}
+.nav-cta .btn{padding:10px 18px;font-size:14px}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{width:22px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+
+/* ===== PAGE SYSTEM ===== */
+.page{display:none;animation:fade .5s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ===== HERO ===== */
+.hero{position:relative;padding:78px 0 60px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(620px 380px at 78% 8%,rgba(86,23,235,.40),transparent 60%),
+    radial-gradient(540px 420px at 12% 30%,rgba(86,23,235,.10),transparent 60%);
+}
+.hero .wrap{position:relative;z-index:1}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:10px;padding:7px 7px 7px 16px;
+  background:var(--card);border:1px solid var(--line);border-radius:999px;
+  font-size:13.5px;font-weight:500;color:var(--ink-soft);box-shadow:var(--shadow);
+}
+.hero-tag b{background:var(--ink);color:#fff;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+.hero h1{font-size:clamp(40px,6.4vw,76px);margin:24px 0 0;max-width:14ch;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent-mid);position:relative}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink-soft);max-width:54ch;margin:24px 0 0}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero-stage{margin-top:64px;position:relative}
+
+/* product mock */
+.mock{
+  background:var(--card);border:1px solid var(--line);border-radius:24px;
+  box-shadow:var(--shadow-lg);overflow:hidden;
+}
+.mock-bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--bg)}
+.dot{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.dot:nth-child(1){background:#f0b8b0}.dot:nth-child(2){background:#f2dca6}.dot:nth-child(3){background:#bfe6c0}
+.mock-bar .crumb{margin-left:14px;font-size:12.5px;color:var(--muted);font-weight:500}
+.dash{display:grid;grid-template-columns:210px 1fr;min-height:380px}
+.dash-side{background:var(--bg);border-right:1px solid var(--line);padding:20px 14px}
+.side-brand{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:800;font-size:16px;margin-bottom:22px}
+.side-brand .m{width:22px;height:22px;border-radius:7px;background:var(--ink);display:grid;place-items:center}
+.side-brand .m::after{content:"";width:9px;height:9px;background:var(--accent);transform:rotate(45deg)}
+.side-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;font-size:13.5px;color:var(--muted);font-weight:500;margin-bottom:3px}
+.side-item.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.side-item i{width:8px;height:8px;border-radius:3px;background:currentColor;opacity:.55}
+.side-item.on i{background:var(--accent-mid);opacity:1}
+.dash-main{padding:24px}
+.dm-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px}
+.dm-head h4{font-size:19px}
+.dm-head .pill{font-size:12px;font-weight:600;color:var(--accent-mid);background:rgba(86,23,235,.10);padding:6px 12px;border-radius:999px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:15px}
+.kpi .n{font-family:var(--display);font-weight:700;font-size:24px}
+.kpi .l{font-size:11.5px;color:var(--muted);margin-top:2px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:130px;padding:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+.bar{flex:1;background:linear-gradient(var(--accent),#9b7bf2);border-radius:7px 7px 4px 4px;position:relative;transition:height 1s cubic-bezier(.2,.8,.2,1)}
+.bar:nth-child(even){background:linear-gradient(var(--accent-mid),#8a5cf0)}
+.cand-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.cand-row:last-child{border-bottom:0}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-mid));flex:0 0 34px}
+.cand-row .nm{font-size:13.5px;font-weight:600}
+.cand-row .ro{font-size:11.5px;color:var(--muted)}
+.score{margin-left:auto;font-family:var(--display);font-weight:700;font-size:15px;color:var(--accent-mid)}
+.cand-meta{flex:1}
+
+/* logos strip */
+.logos{padding:46px 0 8px;text-align:center}
+.logos .cap{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.logo-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 46px;margin-top:26px;opacity:.78}
+.logo-row .brand{font-family:var(--display);font-weight:700;font-size:21px;color:var(--ink-soft);letter-spacing:-.02em;opacity:.62;transition:opacity .25s}
+.logo-row .brand:hover{opacity:1}
+
+/* section base */
+section.block{padding:84px 0}
+.sec-head{max-width:62ch}
+.sec-head h2{font-size:clamp(30px,4vw,46px);margin:16px 0 0}
+.sec-head p{color:var(--ink-soft);font-size:17px;margin-top:16px}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:34px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(86,23,235,.4),transparent 70%)}
+.stat .big{font-family:var(--display);font-weight:800;font-size:54px;line-height:1;background:linear-gradient(120deg,var(--accent-deep),var(--accent-mid));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat .lbl{margin-top:12px;color:var(--ink-soft);font-size:15px;max-width:24ch}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;position:relative;transition:transform .3s,box-shadow .3s}
+.step:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.step .no{font-family:var(--display);font-weight:800;font-size:15px;color:#fff;background:var(--ink);width:42px;height:42px;border-radius:12px;display:grid;place-items:center}
+.step h3{font-size:22px;margin:20px 0 8px}
+.step p{color:var(--ink-soft);font-size:15px}
+.step .line{position:absolute;top:51px;right:-14px;width:28px;height:2px;background:var(--line)}
+.step:last-child .line{display:none}
+
+/* feature grid */
+.feat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:50px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;gap:20px;transition:border-color .25s,transform .25s}
+.feat:hover{border-color:var(--accent-mid);transform:translateY(-4px)}
+.feat .ic{flex:0 0 52px;height:52px;border-radius:14px;background:var(--bg-2);display:grid;place-items:center}
+.feat .ic svg{width:26px;height:26px;color:var(--accent-mid)}
+.feat h3{font-size:20px;margin-bottom:7px}
+.feat p{color:var(--ink-soft);font-size:14.5px}
+
+/* split sections */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.split.rev .split-media{order:-1}
+.split-copy h2{font-size:clamp(28px,3.4vw,40px);margin:16px 0 0}
+.split-copy p{color:var(--ink-soft);font-size:16.5px;margin-top:16px}
+.tick-list{list-style:none;margin:24px 0 28px;display:grid;gap:13px}
+.tick-list li{display:flex;gap:12px;align-items:flex-start;font-size:15.5px;color:var(--ink-soft)}
+.tick{flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent);display:grid;place-items:center;margin-top:1px}
+.tick svg{width:12px;height:12px;color:#fff}
+
+/* genie panel */
+.genie{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow-lg)}
+.genie .gh{display:flex;align-items:center;gap:11px;margin-bottom:18px}
+.genie .gh .av{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-mid));display:grid;place-items:center}
+.genie .gh .av svg{width:20px;height:20px;color:#fff}
+.genie .gh b{font-size:15px}.genie .gh span{font-size:12px;color:var(--muted)}
+.gprompt{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:13.5px;color:var(--ink-soft);margin-bottom:14px}
+.gchart{display:flex;align-items:flex-end;gap:10px;height:150px;padding:18px;background:var(--bg);border:1px solid var(--line);border-radius:14px}
+
+/* IaaS cards */
+.iaas-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.iaas{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;text-align:center;transition:transform .3s,box-shadow .3s}
+.iaas:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.iaas .ic{width:54px;height:54px;border-radius:16px;margin:0 auto 16px;background:var(--accent-deep);display:grid;place-items:center}
+.iaas .ic svg{width:26px;height:26px;color:var(--accent)}
+.iaas h4{font-size:17px;font-family:var(--body);font-weight:700}
+
+/* testimonials */
+.t-grid{columns:3;column-gap:18px;margin-top:46px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:18px;break-inside:avoid;box-shadow:var(--shadow)}
+.stars{color:var(--accent-mid);font-size:13px;letter-spacing:2px;margin-bottom:11px}
+.tcard p{font-size:14.5px;color:var(--ink-soft)}
+.tcard .who{display:flex;align-items:center;gap:11px;margin-top:16px}
+.tcard .who .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-mid))}
+.tcard .who b{font-size:13.5px}.tcard .who span{font-size:12px;color:var(--muted);display:block}
+
+/* faq */
+.faq{max-width:820px;margin:40px auto 0}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;text-align:left;background:none;border:0;cursor:pointer;padding:24px 4px;font-family:var(--display);font-weight:600;font-size:19px;color:var(--ink);letter-spacing:-.01em}
+.qa .pm{flex:0 0 26px;height:26px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:.3s;position:relative}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;background:var(--ink);border-radius:2px}
+.qa .pm::before{width:12px;height:2px}.qa .pm::after{width:2px;height:12px;transition:.3s}
+.qa.open .pm{background:var(--accent);border-color:var(--accent)}
+.qa.open .pm::after{transform:rotate(90deg);opacity:0}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.qa .ans p{padding:0 4px 24px;color:var(--ink-soft);font-size:15.5px;max-width:70ch}
+
+/* big cta */
+.cta-band{margin:0 24px 0;background:var(--ink);border-radius:34px;padding:72px 40px;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(500px 280px at 50% 0%,rgba(86,23,235,.32),transparent 65%)}
+.cta-band .wrap{position:relative}
+.cta-band h2{color:#fff;font-size:clamp(30px,4.4vw,52px);max-width:18ch;margin:0 auto}
+.cta-band p{color:#c8cdc7;font-size:17px;margin:18px auto 30px;max-width:48ch}
+
+/* pricing */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 30px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.plan:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.plan.feature{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plan.feature .pname,.plan.feature .pdesc,.plan.feature .pcost small,.plan.feature .pfeat li{color:#dfe3dd}
+.plan .pbadge{align-self:flex-start;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+.pname{font-family:var(--display);font-weight:700;font-size:23px}
+.pdesc{font-size:14px;color:var(--muted);margin-top:6px;min-height:42px}
+.pcost{font-family:var(--display);font-weight:800;font-size:46px;margin:18px 0 4px;letter-spacing:-.03em}
+.pcost small{font-family:var(--body);font-weight:500;font-size:15px;color:var(--muted)}
+.pfeat{list-style:none;margin:22px 0 28px;display:grid;gap:12px}
+.pfeat li{display:flex;gap:10px;font-size:14.5px;color:var(--ink-soft);align-items:flex-start}
+.pfeat svg{flex:0 0 18px;height:18px;color:var(--accent-mid);margin-top:2px}
+.plan.feature .pfeat svg{color:var(--accent)}
+.plan .btn{margin-top:auto;justify-content:center}
+
+/* about values */
+.val-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.val{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.val .ic{width:48px;height:48px;border-radius:13px;background:var(--bg-2);display:grid;place-items:center;margin-bottom:18px}
+.val .ic svg{width:24px;height:24px;color:var(--accent-mid)}
+.val h3{font-size:20px;margin-bottom:8px}
+.val p{color:var(--ink-soft);font-size:14.5px}
+.about-hero{padding:86px 0 30px;text-align:center;position:relative;overflow:hidden}
+.about-hero::before{content:"";position:absolute;inset:0;background:radial-gradient(620px 360px at 50% -10%,rgba(86,23,235,.34),transparent 60%)}
+.about-hero .wrap{position:relative}
+.about-hero h1{font-size:clamp(38px,5.6vw,64px);max-width:18ch;margin:20px auto 0}
+.about-hero p{color:var(--ink-soft);font-size:18px;max-width:58ch;margin:22px auto 0}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;margin-top:48px;align-items:start}
+.cinfo .ci{display:flex;gap:15px;padding:20px 0;border-bottom:1px solid var(--line)}
+.cinfo .ci .ic{flex:0 0 44px;height:44px;border-radius:12px;background:var(--bg-2);display:grid;place-items:center}
+.cinfo .ci .ic svg{width:21px;height:21px;color:var(--accent-mid)}
+.cinfo .ci b{font-size:15px}.cinfo .ci span{font-size:14px;color:var(--ink-soft);display:block;margin-top:2px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:var(--shadow)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;color:var(--ink-soft)}
+.field input,.field select,.field textarea{
+  width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;
+  font-family:var(--body);font-size:15px;color:var(--ink);background:var(--bg);transition:border-color .2s,box-shadow .2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--accent-mid);box-shadow:0 0 0 4px var(--ring)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+/* footer */
+footer.ft{background:var(--ink);color:#cfd4cd;margin-top:96px;padding:70px 0 34px}
+.ft-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
+.ft .logo{color:#fff}
+.ft .logo .mark{background:#fff}.ft .logo .mark::after{background:var(--accent)}
+.ft-blurb{font-size:14.5px;margin-top:18px;max-width:34ch;color:#a9afa8}
+.ft h5{color:#fff;font-family:var(--body);font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:18px}
+.ft ul{list-style:none;display:grid;gap:11px}
+.ft ul a{font-size:14.5px;color:#b6bbb4;transition:color .2s}
+.ft ul a:hover{color:var(--accent)}
+.ft-addr{font-size:14px;color:#a9afa8;line-height:1.7;margin-top:4px}
+.ft-soc{display:flex;gap:10px;margin-top:18px}
+.ft-soc a{width:38px;height:38px;border-radius:11px;border:1px solid #2a302a;display:grid;place-items:center;transition:.25s}
+.ft-soc a:hover{background:var(--accent);border-color:var(--accent)}
+.ft-soc a svg{width:18px;height:18px;color:#cfd4cd;transition:.25s}
+.ft-soc a:hover svg{color:var(--accent-deep)}
+.ft-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:54px;padding-top:26px;border-top:1px solid #2a302a;font-size:13px;color:#8b918a}
+
+/* float whatsapp */
+.float-wa{position:fixed;right:22px;bottom:22px;z-index:80;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 14px 34px -10px rgba(37,211,102,.7);transition:transform .25s}
+.float-wa:hover{transform:scale(1.08)}
+.float-wa svg{width:30px;height:30px;color:#fff}
+
+@media(max-width:980px){
+  .nav-menu,.nav-cta .btn-ghost{display:none}
+  .burger{display:flex}
+  .dash{grid-template-columns:1fr}.dash-side{display:none}
+  .stats,.steps,.feat-grid,.iaas-grid,.price-grid,.val-grid{grid-template-columns:1fr}
+  .split,.contact-grid,.ft-top{grid-template-columns:1fr;gap:34px}
+  .split.rev .split-media{order:0}
+  .t-grid{columns:1}
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .iaas-grid{grid-template-columns:repeat(2,1fr)}
+}
+.mobile-menu{display:none;padding:14px 24px 24px;border-top:1px solid var(--line);background:var(--bg)}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:12px 6px;font-size:16px;font-weight:500;border-bottom:1px solid var(--line)}
+.mobile-menu .btn{width:100%;justify-content:center;margin-top:14px}
+
+/* ===== BRAND LOGO ===== */
+.brand-logo{display:inline-block;background:url('data:image/png;base64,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') center/contain no-repeat;vertical-align:middle}
+.brand-logo--light{background-image:url('data:image/png;base64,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')}
+.logo{cursor:pointer}
+
+/* ===== AI ILLUSTRATION ===== */
+.ai-illus{max-width:760px;margin:48px auto 8px;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-lg);padding:24px 26px;position:relative;overflow:hidden}
+.ai-illus .tagrow{display:flex;align-items:center;gap:9px;margin-bottom:6px;font-size:12.5px;font-weight:600;color:var(--accent-mid)}
+.ai-illus .tagrow .lv{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(86,23,235,.5);animation:lvpulse 1.8s infinite}
+@keyframes lvpulse{0%{box-shadow:0 0 0 0 rgba(86,23,235,.45)}70%{box-shadow:0 0 0 9px rgba(86,23,235,0)}100%{box-shadow:0 0 0 0 rgba(86,23,235,0)}}
+.ai-illus svg{width:100%;height:auto;display:block}
+.wf{transform-box:fill-box;transform-origin:center;animation:wave 1.1s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:scaleY(.32)}50%{transform:scaleY(1)}}
+.orb-pulse{transform-box:fill-box;transform-origin:center;animation:opulse 2.6s ease-in-out infinite}
+@keyframes opulse{0%,100%{opacity:.16;transform:scale(1)}50%{opacity:.34;transform:scale(1.16)}}
+
+/* ===== LOGIN PAGE ===== */
+.login-wrap{display:grid;grid-template-columns:1.05fr .95fr;min-height:calc(100vh - 70px)}
+.login-aside{position:relative;overflow:hidden;color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:center;
+  background:radial-gradient(640px 420px at 18% 12%,rgba(124,79,240,.55),transparent 60%),linear-gradient(150deg,#2a0a78,#5617eb)}
+.login-aside::after{content:"";position:absolute;right:-90px;bottom:-90px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%)}
+.login-aside .la-in{position:relative;max-width:420px}
+.login-aside h2{font-size:clamp(28px,3vw,40px);margin:30px 0 0;color:#fff}
+.login-aside p.la-sub{color:#e4ddff;font-size:16px;margin-top:14px}
+.la-illus{margin:30px 0 26px}
+.la-illus svg{width:100%;height:auto;max-width:380px}
+.la-ticks{list-style:none;display:grid;gap:12px}
+.la-ticks li{display:flex;gap:11px;align-items:center;font-size:14.5px;color:#efeaff}
+.la-ticks .tk{flex:0 0 22px;height:22px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
+.la-ticks .tk svg{width:12px;height:12px;color:#fff}
+.login-main{display:grid;place-items:center;padding:48px 28px;background:var(--bg)}
+.login-card{width:100%;max-width:404px}
+.login-card .lc-logo{display:none;margin-bottom:22px}
+.login-card h3{font-size:27px;margin-bottom:6px}
+.login-card .lc-sub{color:var(--muted);font-size:14.5px;margin-bottom:24px}
+.login-tabs{display:flex;background:var(--bg-2);border-radius:13px;padding:5px;margin-bottom:22px}
+.login-tab{flex:1;padding:11px;border-radius:9px;border:0;background:none;font-family:var(--body);font-weight:600;font-size:14px;color:var(--muted);cursor:pointer;transition:.2s}
+.login-tab.active{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+.lc-row{display:flex;justify-content:space-between;align-items:center;margin:4px 0 22px;font-size:13.5px}
+.lc-row label{display:flex;align-items:center;gap:7px;color:var(--ink-soft);cursor:pointer}
+.lc-row a{color:var(--accent-mid);font-weight:600}
+.lc-div{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:12.5px;margin:24px 0;text-transform:uppercase;letter-spacing:.1em}
+.lc-div::before,.lc-div::after{content:"";flex:1;height:1px;background:var(--line)}
+.btn-sso{width:100%;justify-content:center;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:600}
+.btn-sso:hover{border-color:var(--ink);transform:translateY(-2px)}
+.lc-foot{text-align:center;font-size:14px;color:var(--muted);margin-top:24px}
+.lc-foot a{color:var(--accent-mid);font-weight:600;cursor:pointer}
+@media(max-width:880px){
+  .login-wrap{grid-template-columns:1fr}
+  .login-aside{display:none}
+  .login-card .lc-logo{display:block}
+}
+
+
+/* hero two column */
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:50px;align-items:center}
+.hero-copy{min-width:0}
+.hero-visual{position:relative}
+.hero-visual svg{width:100%;height:auto;display:block;overflow:visible}
+@media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:34px}.hero-visual{max-width:520px}}
+/* scoring illustration block */
+.score-illus svg{width:100%;height:auto;display:block;overflow:visible}
+
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="logo" data-go="home"><span class="brand-logo" style="width:80px;height:36px"></span></a>
+    <nav class="nav-menu">
+      <div class="nav-item"><span class="nav-link" data-go="home">Home</span></div>
+      <div class="nav-item">
+        <span class="nav-link">Solutions
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+        <div class="dropdown">
+          <a class="drop-link" data-go="platform">
+            <span class="drop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span>
+            <span><b>Interview Platform (AMS)</b><span>Interviewer automation that shortens long hiring cycles.</span></span>
+          </a>
+          <a class="drop-link" data-go="iaas">
+            <span class="drop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <span><b>Interview as a Service (IaaS)</b><span>Expert interviewers run rounds so your team keeps building.</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <span class="nav-link">Company
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+        </span>
+        <div class="dropdown">
+          <a class="drop-link" data-go="about">
+            <span class="drop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></span>
+            <span><b>About Us</b><span>Why we built a transparent hiring experience.</span></span>
+          </a>
+          <a class="drop-link" data-go="contact">
+            <span class="drop-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg></span>
+            <span><b>Contact Us</b><span>Talk to sales or book a guided demo.</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="nav-item"><span class="nav-link" data-go="pricing">Pricing</span></div>
+    </nav>
+    <div class="nav-cta">
+      <span class="btn btn-ghost" data-go="login">Log In</span>
+      <span class="btn btn-primary" data-go="contact">Book a Demo</span>
+      <button class="burger" id="burger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a data-go="home">Home</a>
+    <a data-go="platform">Interview Platform (AMS)</a>
+    <a data-go="iaas">Interview as a Service (IaaS)</a>
+    <a data-go="about">About Us</a>
+    <a data-go="pricing">Pricing</a>
+    <a data-go="contact">Contact Us</a>
+    <a data-go="login">Log In</a>
+    <span class="btn btn-primary" data-go="contact">Book a Demo</span>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ===================== HOME ===================== -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+      <div class="hero-copy">
+      <span class="hero-tag"><b>New</b> GenieAI builds your hiring reports instantly</span>
+      <h1>Run hiring on one platform. Decide with <em>clarity.</em></h1>
+      <p class="lead">Screenit supports recruitment teams in optimising workflows and transforming the way hiring is managed, from job descriptions and candidate tracking to AI orchestrated interviews and clear, data backed decisions.</p>
+      <div class="hero-cta">
+        <span class="btn btn-accent" data-go="pricing">Get started
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </span>
+        <span class="btn btn-ghost" data-go="iaas">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Watch how it works
+        </span>
+      </div>
+      </div><!--/hero-copy-->
+      <div class="hero-visual"><svg viewBox="0 0 540 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI interview conversation scene">
+  <defs>
+    <linearGradient id="i_port" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe9ff"/><stop offset="1" stop-color="#cdbcf7"/></linearGradient>
+    <linearGradient id="i_pbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c4ff0"/><stop offset="1" stop-color="#5617eb"/></linearGradient>
+    <linearGradient id="i_orb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c4ff0"/><stop offset="1" stop-color="#2a0a78"/></linearGradient>
+    <pattern id="i_dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#5617eb" opacity=".13"/></pattern>
+    <clipPath id="i_clip"><rect x="288" y="84" width="214" height="304" rx="24"/></clipPath>
+    <linearGradient id="i_fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0a78" stop-opacity="0"/><stop offset="1" stop-color="#2a0a78" stop-opacity=".5"/></linearGradient>
+    <filter id="i_sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#3a1c9a" flood-opacity="0.17"/></filter>
+  </defs>
+
+  <rect x="40" y="58" width="468" height="380" rx="40" fill="url(#i_dots)"/>
+
+  <!-- candidate portrait card (right) -->
+  <rect x="288" y="84" width="214" height="304" rx="24" fill="url(#i_port)"/>
+  <g clip-path="url(#i_clip)">
+    <rect x="380" y="234" width="28" height="40" rx="10" fill="#e8b98f"/>
+    <path d="M300 388 C300 332 348 310 394 310 C440 310 488 332 488 388 Z" fill="#6b3ff2"/>
+    <path d="M364 320 L394 340 L424 320 L424 388 L364 388 Z" fill="#7c52f3"/>
+    <circle cx="394" cy="196" r="54" fill="#ecc19c"/>
+    <path d="M342 190 C340 136 448 136 446 190 C434 156 354 156 342 190 Z" fill="#3a2e2a"/>
+    <circle cx="378" cy="198" r="4.6" fill="#2c2420"/><circle cx="410" cy="198" r="4.6" fill="#2c2420"/>
+    <path d="M380 215 q14 11 28 0" stroke="#b9764a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect x="288" y="320" width="214" height="68" fill="url(#i_fade)"/>
+  </g>
+  <rect x="304" y="350" width="116" height="28" rx="14" fill="rgba(255,255,255,.92)"/>
+  <circle cx="320" cy="364" r="5" fill="#2fbf71"/>
+  <text x="332" y="368" font-family="Hanken Grotesk,sans-serif" font-size="12" font-weight="700" fill="#0F1411">Candidate</text>
+
+  <!-- score gauge floating top-left of portrait -->
+  <g filter="url(#i_sh)"><circle cx="300" cy="112" r="46" fill="#fff"/></g>
+  <circle cx="300" cy="112" r="34" fill="none" stroke="#e9e3f8" stroke-width="7"/>
+  <circle cx="300" cy="112" r="34" fill="none" stroke="url(#i_pbar)" stroke-width="7" stroke-linecap="round"
+          stroke-dasharray="213.6" stroke-dashoffset="17" transform="rotate(-90 300 112)"/>
+  <text x="300" y="110" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="21" font-weight="800" fill="#5617eb">9.2</text>
+  <text x="300" y="126" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="8" font-weight="700" letter-spacing="1" fill="#6B736C">SCORE</text>
+
+  <!-- AI interviewer conversation card (left) -->
+  <g filter="url(#i_sh)"><rect x="22" y="150" width="256" height="202" rx="20" fill="#fff"/></g>
+  <circle cx="52" cy="182" r="15" fill="url(#i_orb)"/>
+  <path d="M52 174l2.4 5.2 5.2 2.4-5.2 2.4-2.4 5.2-2.4-5.2-5.2-2.4 5.2-2.4z" fill="#fff"/>
+  <text x="76" y="180" font-family="Hanken Grotesk,sans-serif" font-size="13.5" font-weight="700" fill="#0F1411">AI Interviewer</text>
+  <text x="76" y="195" font-family="Hanken Grotesk,sans-serif" font-size="10.5" fill="#6B736C">Adaptive voice interview</text>
+  <circle cx="258" cy="172" r="5" fill="#2fbf71"/>
+  <!-- AI question bubble -->
+  <rect x="42" y="210" width="196" height="50" rx="14" fill="#efeafe"/>
+  <text x="56" y="232" font-family="Hanken Grotesk,sans-serif" font-size="12" fill="#1d1535">What is a project you</text>
+  <text x="56" y="249" font-family="Hanken Grotesk,sans-serif" font-size="12" fill="#1d1535">are proud of, and why?</text>
+  <!-- candidate reply bubble -->
+  <rect x="74" y="268" width="164" height="40" rx="14" fill="#5617eb"/>
+  <text x="156" y="293" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="11.5" fill="#fff">I led our payments rebuild</text>
+  <!-- listening row -->
+  <g fill="url(#i_pbar)">
+    <rect x="42" y="324" width="4" height="9" rx="2"/><rect x="50" y="320" width="4" height="17" rx="2"/>
+    <rect x="58" y="316" width="4" height="25" rx="2"/><rect x="66" y="322" width="4" height="13" rx="2"/>
+    <rect x="74" y="319" width="4" height="19" rx="2"/>
+  </g>
+  <text x="90" y="335" font-family="Hanken Grotesk,sans-serif" font-size="11" font-weight="600" fill="#6B736C">Listening and transcribing</text>
+</svg></div>
+      </div><!--/hero-grid-->
+
+      <div class="hero-stage">
+        <div class="mock">
+          <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="crumb">app.screenit.io / candidates / shortlist</span></div>
+          <div class="dash">
+            <aside class="dash-side">
+              <div class="side-brand" style="margin-bottom:22px"><span class="brand-logo" style="width:60px;height:27px"></span></div>
+              <div class="side-item on"><i></i>Dashboard</div>
+              <div class="side-item"><i></i>Job Descriptions</div>
+              <div class="side-item"><i></i>Candidates</div>
+              <div class="side-item"><i></i>Interviews</div>
+              <div class="side-item"><i></i>GenieAI Reports</div>
+              <div class="side-item"><i></i>Settings</div>
+            </aside>
+            <div class="dash-main">
+              <div class="dm-head">
+                <div><h4>Hiring overview</h4><span style="font-size:13px;color:var(--muted)">Senior Backend Engineer, 42 applicants</span></div>
+                <span class="pill">Pipeline healthy</span>
+              </div>
+              <div class="kpis">
+                <div class="kpi"><div class="n">42</div><div class="l">Active candidates</div></div>
+                <div class="kpi"><div class="n">11</div><div class="l">Interviewed</div></div>
+                <div class="kpi"><div class="n">4</div><div class="l">Ready to offer</div></div>
+              </div>
+              <div class="bars" id="heroBars">
+                <div class="bar" style="height:40%"></div><div class="bar" style="height:66%"></div>
+                <div class="bar" style="height:52%"></div><div class="bar" style="height:84%"></div>
+                <div class="bar" style="height:60%"></div><div class="bar" style="height:96%"></div>
+                <div class="bar" style="height:72%"></div>
+              </div>
+              <div style="margin-top:18px">
+                <div class="cand-row"><span class="av"></span><div class="cand-meta"><div class="nm">Priya Anand</div><div class="ro">Senior Backend Engineer</div></div><span class="score">9.2</span></div>
+                <div class="cand-row"><span class="av"></span><div class="cand-meta"><div class="nm">Marcus Lee</div><div class="ro">Senior Backend Engineer</div></div><span class="score">8.7</span></div>
+                <div class="cand-row"><span class="av"></span><div class="cand-meta"><div class="nm">Sofia Reyes</div><div class="ro">Senior Backend Engineer</div></div><span class="score">8.4</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- logos -->
+  <div class="logos">
+    <div class="wrap">
+      <p class="cap">Trusted among industry leaders</p>
+      <div class="logo-row">
+        <span class="brand">Northwind</span><span class="brand">Vertex</span><span class="brand">Lumora</span>
+        <span class="brand">Cobalt</span><span class="brand">Hexa</span><span class="brand">Ardent</span><span class="brand">Mosaic</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- stats -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">What you get</span>
+        <h2>Boost your hiring team efficiency and reduce revenue loss</h2>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="big">3K+</div><div class="lbl">Marketplace interviewers ready to run rounds for you</div></div>
+        <div class="stat"><div class="big">85%</div><div class="lbl">Less time spent on first round screening and coordination</div></div>
+        <div class="stat"><div class="big">3x</div><div class="lbl">Faster recognition of quality candidates worth advancing</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- how it works -->
+  <section class="block" style="background:var(--bg-2)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">How it works</span>
+        <h2>You only need to</h2>
+        <p>From posting a role to the final call, Screenit removes manual handoffs and keeps every step in one connected workflow.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="no">01</div><div class="line"></div><h3>Post</h3><p>Describe the role and let Screenit structure the job description and candidate criteria for you.</p></div>
+        <div class="step"><div class="no">02</div><div class="line"></div><h3>Interview</h3><p>Screenit orchestrates scheduling, the interview itself, and the evaluation, with experts on demand.</p></div>
+        <div class="step"><div class="no">03</div><h3>Decide</h3><p>Compare candidates on clear interview scores and detailed feedback, then move forward with confidence.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- features grid -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Screenit features</span>
+        <h2>All the features you need, and more</h2>
+      </div>
+      <div class="feat-grid">
+        <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span><div><h3>Job Description Management</h3><p>Create, version and reuse structured job descriptions so every role starts from a clear, consistent brief.</p></div></div>
+        <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><div><h3>Active Candidate Management</h3><p>Track candidate information, interview details and feedback in one place instead of scattered spreadsheets.</p></div></div>
+        <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span><div><h3>AI Powered Interview Orchestration</h3><p>Automate scheduling, reminders and round routing so interviews run smoothly without constant chasing.</p></div></div>
+        <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 5-6"/></svg></span><div><h3>Smart Analytics and Insights</h3><p>See pipeline health, interviewer load and outcomes on a dashboard that turns activity into decisions.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATS to AMS split -->
+  <section class="block" style="background:var(--bg-2)">
+    <div class="wrap">
+      <div class="split">
+        <div class="split-copy">
+          <span class="eyebrow">Screenit transformation</span>
+          <h2>Move from Applicant Tracking to Applicant Management</h2>
+          <p>An Applicant Tracking System tells you where a candidate sits. An Applicant Management System helps you act. Screenit takes teams beyond tracking so they can boost efficiency and reduce avoidable revenue loss.</p>
+          <ul class="tick-list">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>Built through the expertise of engineers, analysts and HR professionals, empowered by AI.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>One convenient workspace instead of spreadsheets and many sources of truth.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>Continuous support, innovation and industry expertise focused on real business outcomes.</li>
+          </ul>
+          <span class="btn btn-primary" data-go="platform">Explore the platform
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="split-media">
+          <div class="mock">
+            <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="crumb">candidates / management</span></div>
+            <div style="padding:22px">
+              <div class="cand-row"><span class="av"></span><div class="cand-meta"><div class="nm">Aisha Khan</div><div class="ro">Stage: Technical round</div></div><span class="score">8.9</span></div>
+              <div class="cand-row"><span class="av"></span><div class="cand-meta"><div class="nm">David Chen</div><div class="ro">Stage: Screening</div></div><span class="score">7.6</span></div>
+              <div class="cand-row"><span class="av"></span><div class="cand-meta"><div class="nm">Elena Rossi</div><div class="ro">Stage: Final round</div></div><span class="score">9.1</span></div>
+              <div class="cand-row"><span class="av"></span><div class="cand-meta"><div class="nm">Tom Becker</div><div class="ro">Stage: Offer</div></div><span class="score">8.8</span></div>
+              <div class="cand-row"><span class="av"></span><div class="cand-meta"><div class="nm">Nadia Ali</div><div class="ro">Stage: Screening</div></div><span class="score">7.9</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GenieAI split -->
+  <section class="block">
+    <div class="wrap">
+      <div class="split rev">
+        <div class="split-copy">
+          <span class="eyebrow">Explore our GenieAI</span>
+          <h2>Build your own metrics with GenieAI, the analytic AI agent</h2>
+          <p>Every organisation is unique, and so are its reports. Ask GenieAI in plain language and it builds the charts you need instantly, so the real ROI of your hiring shows up as clear business outcomes.</p>
+          <ul class="tick-list">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>Create charts and dashboards instantly from a simple prompt.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>Track the metrics that matter to your team, not a fixed template.</li>
+          </ul>
+          <span class="btn btn-primary" data-go="platform">Explore now
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+        <div class="split-media">
+          <div class="genie">
+            <div class="gh">
+              <span class="av"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span>
+              <div><b>GenieAI</b><span>Analytic AI agent</span></div>
+            </div>
+            <div class="gprompt">"Show me time to hire by department this quarter"</div>
+            <div class="gchart" id="genieBars">
+              <div class="bar" style="height:54%"></div><div class="bar" style="height:78%"></div>
+              <div class="bar" style="height:42%"></div><div class="bar" style="height:88%"></div>
+              <div class="bar" style="height:64%"></div><div class="bar" style="height:50%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IaaS -->
+  <section class="block" style="background:var(--bg-2)">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">Screenit interview</span>
+        <h2>Get interviewed by the experts</h2>
+        <p class="center" style="margin-left:auto;margin-right:auto">Interview as a Service gives you access to more than 3,000 marketplace interviewers, so your tech team can stay focused on building.</p>
+      </div>
+      <div class="ai-illus">
+        <div class="tagrow"><span class="lv"></span>AI Voice Interview · live session</div>
+        <svg viewBox="0 0 600 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI voice interview illustration">
+          <defs>
+            <linearGradient id="aiorb" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#7c4ff0"/><stop offset="1" stop-color="#2a0a78"/>
+            </linearGradient>
+          </defs>
+          <line x1="150" y1="165" x2="450" y2="155" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 7"/>
+          <!-- candidate -->
+          <circle cx="110" cy="165" r="46" fill="rgba(86,23,235,.08)" stroke="var(--accent)" stroke-width="2"/>
+          <circle cx="110" cy="150" r="15" fill="var(--accent)"/>
+          <path d="M86 192c2-15 12-22 24-22s22 7 24 22z" fill="var(--accent)"/>
+          <text x="110" y="240" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="14" font-weight="600" fill="var(--ink-soft)">Candidate</text>
+          <!-- waveform -->
+          <g>
+            <rect class="wf" x="206" y="135" width="9" height="60" rx="4" fill="var(--accent)" style="animation-delay:0s"/>
+            <rect class="wf" x="230" y="120" width="9" height="90" rx="4" fill="#7c4ff0" style="animation-delay:.12s"/>
+            <rect class="wf" x="254" y="128" width="9" height="74" rx="4" fill="var(--accent)" style="animation-delay:.24s"/>
+            <rect class="wf" x="278" y="108" width="9" height="114" rx="4" fill="#7c4ff0" style="animation-delay:.36s"/>
+            <rect class="wf" x="302" y="130" width="9" height="70" rx="4" fill="var(--accent)" style="animation-delay:.48s"/>
+            <rect class="wf" x="326" y="116" width="9" height="98" rx="4" fill="#7c4ff0" style="animation-delay:.6s"/>
+            <rect class="wf" x="350" y="134" width="9" height="62" rx="4" fill="var(--accent)" style="animation-delay:.72s"/>
+            <rect class="wf" x="374" y="124" width="9" height="82" rx="4" fill="#7c4ff0" style="animation-delay:.84s"/>
+          </g>
+          <!-- AI orb -->
+          <circle class="orb-pulse" cx="490" cy="150" r="60" fill="var(--accent)"/>
+          <circle cx="490" cy="150" r="44" fill="url(#aiorb)"/>
+          <path d="M490 128l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fff"/>
+          <circle cx="472" cy="170" r="3" fill="#fff" opacity=".8"/>
+          <circle cx="506" cy="176" r="2.4" fill="#fff" opacity=".7"/>
+          <text x="490" y="232" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="14" font-weight="600" fill="var(--ink-soft)">GenieAI</text>
+          <!-- question bubble -->
+          <rect x="150" y="22" width="300" height="56" rx="16" fill="var(--bg)" stroke="var(--line)"/>
+          <path d="M196 78l-12 16 24-2z" fill="var(--bg)" stroke="var(--line)"/>
+          <text x="170" y="48" font-family="Hanken Grotesk,sans-serif" font-size="14" fill="var(--ink)">Tell me about a tough bug</text>
+          <text x="170" y="67" font-family="Hanken Grotesk,sans-serif" font-size="14" fill="var(--ink)">you solved recently.</text>
+          <!-- score chip -->
+          <rect x="438" y="44" width="112" height="34" rx="17" fill="var(--accent)"/>
+          <text x="494" y="66" text-anchor="middle" font-family="Hanken Grotesk,sans-serif" font-size="14" font-weight="700" fill="#fff">Score 9.2</text>
+          <!-- transcript chip -->
+          <rect x="206" y="252" width="178" height="30" rx="15" fill="rgba(86,23,235,.08)"/>
+          <circle cx="224" cy="267" r="4" fill="var(--accent)"/>
+          <text x="236" y="271" font-family="Hanken Grotesk,sans-serif" font-size="12.5" font-weight="600" fill="var(--accent-mid)">Real time transcription</text>
+        </svg>
+      </div>
+      <div class="iaas-grid">
+        <div class="iaas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h4>AI Interview Scheduling</h4></div>
+        <div class="iaas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></span><h4>Video Recorded</h4></div>
+        <div class="iaas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h4>Detailed Feedback</h4></div>
+        <div class="iaas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><h4>Code Test</h4></div>
+      </div>
+      <div style="text-align:center;margin-top:36px">
+        <span class="btn btn-primary" data-go="iaas">Learn about IaaS
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- testimonials -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="eyebrow">What teams say</span>
+        <h2>Loved by recruiters and hiring teams</h2>
+      </div>
+      <div class="t-grid">
+        <div class="tcard"><div class="stars">★★★★★</div><p>Screenit replaced three spreadsheets and a messy inbox. Our pipeline is finally in one place and shortlisting takes a fraction of the time.</p><div class="who"><span class="av"></span><div><b>Riya Sharma</b><span>Talent Lead</span></div></div></div>
+        <div class="tcard"><div class="stars">★★★★★</div><p>The interview marketplace let us run technical rounds without pulling engineers off product work. The feedback quality is consistently strong.</p><div class="who"><span class="av"></span><div><b>James Park</b><span>VP Engineering</span></div></div></div>
+        <div class="tcard"><div class="stars">★★★★★</div><p>GenieAI built the exact report my leadership asked for in seconds. No more waiting on the analytics team for hiring dashboards.</p><div class="who"><span class="av"></span><div><b>Marta Silva</b><span>People Ops Manager</span></div></div></div>
+        <div class="tcard"><div class="stars">★★★★★</div><p>Moving from a basic tracker to Screenit changed how we work. Scoring is structured and decisions are far easier to defend.</p><div class="who"><span class="av"></span><div><b>Daniel Wu</b><span>Head of Recruiting</span></div></div></div>
+        <div class="tcard"><div class="stars">★★★★★</div><p>Scheduling used to eat our week. Now interviews are coordinated automatically and candidates get a clean, professional experience.</p><div class="who"><span class="av"></span><div><b>Aarti Nair</b><span>Recruitment Coordinator</span></div></div></div>
+        <div class="tcard"><div class="stars">★★★★★</div><p>The migration was painless. We were live in weeks and immediately saw cost savings from fewer manual handoffs.</p><div class="who"><span class="av"></span><div><b>Leo Martin</b><span>Operations Director</span></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="block" style="background:var(--bg-2)">
+    <div class="wrap">
+      <div class="sec-head center"><span class="eyebrow">FAQs</span><h2>Questions, answered</h2></div>
+      <div class="faq" id="faq">
+        <div class="qa"><button>What is Screenit?<span class="pm"></span></button><div class="ans"><p>Screenit is an AI powered Interview as a Service and Applicant Management platform. It brings job descriptions, candidate tracking, interview orchestration, expert interviewers and analytics into one connected workflow so teams can hire faster and decide with confidence.</p></div></div>
+        <div class="qa"><button>What is the difference between AMS and IaaS?<span class="pm"></span></button><div class="ans"><p>The Interview Platform (AMS) is software your team uses to manage roles, candidates and interviews. Interview as a Service (IaaS) gives you access to a marketplace of expert interviewers who run rounds on your behalf so your own engineers can stay focused on building.</p></div></div>
+        <div class="qa"><button>How does GenieAI help with reporting?<span class="pm"></span></button><div class="ans"><p>GenieAI is an analytic AI agent. You describe the report you want in plain language and it builds the charts instantly, so you can track the metrics that matter to your organisation without waiting on a separate analytics process.</p></div></div>
+        <div class="qa"><button>Can I migrate from my current system?<span class="pm"></span></button><div class="ans"><p>Yes. Our team focuses on continuous innovation and supports teams moving off legacy systems, with most migrations completed in weeks and immediate savings from fewer manual steps.</p></div></div>
+        <div class="qa"><button>What does the interview marketplace include?<span class="pm"></span></button><div class="ans"><p>Interview as a Service connects you to more than 3,000 interviewers and covers AI interview scheduling, recorded video interviews, detailed structured feedback and coding tests.</p></div></div>
+        <div class="qa"><button>How do we get started?<span class="pm"></span></button><div class="ans"><p>Choose a plan or book a demo. Our team will help you publish your first role, import candidates and run your first interview quickly.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="padding:40px 0 0">
+    <div class="cta-band">
+      <div class="wrap">
+        <h2>Ready to streamline your interview process?</h2>
+        <p>Discover how Screenit can transform your recruitment strategy from sourcing to offer.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+          <span class="btn btn-accent" data-go="pricing">Get started</span>
+          <span class="btn btn-ghost" style="color:#fff;border-color:#3a423c" data-go="contact">Book a demo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== PLATFORM (AMS) ===================== -->
+<div class="page" id="page-platform">
+  <section class="about-hero">
+    <div class="wrap">
+      <span class="eyebrow center" style="display:inline-flex">Interview Platform (AMS)</span>
+      <h1>Efficient interviewer automation that reduces long hiring cycles</h1>
+      <p>Screenit moves your team from an Applicant Tracking System to a full Applicant Management System, so you manage candidate information, interview details and feedback in one efficient workspace instead of spreadsheets.</p>
+      <div style="margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <span class="btn btn-accent" data-go="pricing">Try now</span>
+        <span class="btn btn-ghost" data-go="contact">Book a demo</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="split">
+        <div class="split-media">
+          <div class="mock">
+            <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="crumb">app.screenit.io / dashboard</span></div>
+            <div class="dash">
+              <aside class="dash-side">
+                <div class="side-brand" style="margin-bottom:22px"><span class="brand-logo" style="width:60px;height:27px"></span></div>
+                <div class="side-item on"><i></i>Dashboard</div>
+                <div class="side-item"><i></i>Job Descriptions</div>
+                <div class="side-item"><i></i>Candidates</div>
+                <div class="side-item"><i></i>Interviews</div>
+                <div class="side-item"><i></i>Reports</div>
+              </aside>
+              <div class="dash-main">
+                <div class="dm-head"><div><h4>This week</h4></div><span class="pill">Live</span></div>
+                <div class="kpis">
+                  <div class="kpi"><div class="n">128</div><div class="l">Applicants</div></div>
+                  <div class="kpi"><div class="n">36</div><div class="l">Interviews</div></div>
+                  <div class="kpi"><div class="n">12</div><div class="l">Offers</div></div>
+                </div>
+                <div class="bars"><div class="bar" style="height:50%"></div><div class="bar" style="height:80%"></div><div class="bar" style="height:62%"></div><div class="bar" style="height:92%"></div><div class="bar" style="height:70%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="split-copy">
+          <span class="eyebrow">Screenit AMS</span>
+          <h2>Stop managing hiring in spreadsheets</h2>
+          <p>Empower recruiters with one convenient platform that replaces scattered excel sheets and multiple sources of information. Everything about a candidate lives in a single, searchable record.</p>
+          <ul class="tick-list">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>Centralised candidate, interview and feedback records.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>AI orchestration for scheduling and round routing.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>Dashboards that turn activity into clear decisions.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="block">
+    <div class="wrap">
+      <div class="split rev">
+        <div class="split-copy">
+          <span class="eyebrow">Smart analytics</span>
+          <h2>AI scored candidate insights at a glance</h2>
+          <p>Screenit turns every interview and profile into a clear, comparable picture. See experience, skills and education weighed into one overall score, so shortlisting is fast and fair.</p>
+          <ul class="tick-list">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>Overall score with a transparent skill breakdown.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>Compare candidates side by side on the same criteria.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>Built by GenieAI from interview and profile data.</li>
+          </ul>
+        </div>
+        <div class="split-media score-illus"><svg viewBox="0 0 560 412" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI candidate scorecard scene">
+  <defs>
+    <linearGradient id="c_port" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe9ff"/><stop offset="1" stop-color="#cdbcf7"/></linearGradient>
+    <linearGradient id="c_pbar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c4ff0"/><stop offset="1" stop-color="#5617eb"/></linearGradient>
+    <pattern id="c_dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#5617eb" opacity=".12"/></pattern>
+    <clipPath id="c_clip"><rect x="44" y="70" width="190" height="268" rx="22"/></clipPath>
+    <linearGradient id="c_fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a0a78" stop-opacity="0"/><stop offset="1" stop-color="#2a0a78" stop-opacity=".5"/></linearGradient>
+    <filter id="c_sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#3a1c9a" flood-opacity="0.15"/></filter>
+  </defs>
+
+  <rect x="20" y="24" width="520" height="364" rx="30" fill="#ece7fb"/>
+  <rect x="20" y="24" width="520" height="364" rx="30" fill="url(#c_dots)"/>
+
+  <!-- candidate portrait card (left) -->
+  <rect x="44" y="70" width="190" height="268" rx="22" fill="url(#c_port)"/>
+  <g clip-path="url(#c_clip)">
+    <rect x="124" y="214" width="28" height="38" rx="10" fill="#e8b98f"/>
+    <path d="M52 338 C52 286 98 266 139 266 C180 266 226 286 226 338 Z" fill="#6b3ff2"/>
+    <path d="M110 276 L139 296 L168 276 L168 338 L110 338 Z" fill="#7c52f3"/>
+    <circle cx="139" cy="176" r="52" fill="#ecc19c"/>
+    <path d="M89 170 C87 118 191 118 189 170 C177 138 101 138 89 170 Z" fill="#4a3528"/>
+    <circle cx="124" cy="178" r="4.4" fill="#2c2420"/><circle cx="154" cy="178" r="4.4" fill="#2c2420"/>
+    <path d="M126 194 q13 10 26 0" stroke="#b9764a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <rect x="44" y="276" width="190" height="62" fill="url(#c_fade)"/>
+  </g>
+  <rect x="60" y="302" width="146" height="28" rx="14" fill="rgba(255,255,255,.92)"/>
+  <circle cx="76" cy="316" r="5" fill="#2fbf71"/>
+  <text x="88" y="320" font-family="Hanken Grotesk,sans-serif" font-size="12" font-weight="700" fill="#0F1411">Aarav · Backend</text>
+
+  <!-- scorecard panel (right) -->
+  <g filter="url(#c_sh)"><rect x="258" y="72" width="262" height="266" rx="20" fill="#fff"/></g>
+  <text x="282" y="104" font-family="Hanken Grotesk,sans-serif" font-size="15" font-weight="700" fill="#0F1411">Candidate scorecard</text>
+  <rect x="282" y="116" width="120" height="24" rx="12" fill="rgba(86,23,235,.12)"/>
+  <circle cx="296" cy="128" r="4" fill="#5617eb"/>
+  <text x="307" y="132" font-family="Hanken Grotesk,sans-serif" font-size="11" font-weight="600" fill="#5617eb">Recommended</text>
+  <!-- overall gauge -->
+  <circle cx="486" cy="110" r="28" fill="none" stroke="#e9e3f8" stroke-width="7"/>
+  <circle cx="486" cy="110" r="28" fill="none" stroke="url(#c_pbar)" stroke-width="7" stroke-linecap="round"
+          stroke-dasharray="175.9" stroke-dashoffset="32" transform="rotate(-90 486 110)"/>
+  <text x="486" y="115" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="17" font-weight="800" fill="#5617eb">82</text>
+
+  <!-- skill rows -->
+  <g font-family="Hanken Grotesk,sans-serif">
+    <text x="282" y="172" font-size="12.5" font-weight="600" fill="#3A423C">Experience</text>
+    <text x="498" y="172" text-anchor="end" font-size="11.5" font-weight="700" fill="#0F1411">88</text>
+    <rect x="282" y="180" width="216" height="8" rx="4" fill="#ece9f6"/><rect x="282" y="180" width="190" height="8" rx="4" fill="url(#c_pbar)"/>
+
+    <text x="282" y="214" font-size="12.5" font-weight="600" fill="#3A423C">Skills</text>
+    <text x="498" y="214" text-anchor="end" font-size="11.5" font-weight="700" fill="#0F1411">82</text>
+    <rect x="282" y="222" width="216" height="8" rx="4" fill="#ece9f6"/><rect x="282" y="222" width="177" height="8" rx="4" fill="url(#c_pbar)"/>
+
+    <text x="282" y="256" font-size="12.5" font-weight="600" fill="#3A423C">Communication</text>
+    <text x="498" y="256" text-anchor="end" font-size="11.5" font-weight="700" fill="#0F1411">90</text>
+    <rect x="282" y="264" width="216" height="8" rx="4" fill="#ece9f6"/><rect x="282" y="264" width="194" height="8" rx="4" fill="url(#c_pbar)"/>
+
+    <text x="282" y="298" font-size="12.5" font-weight="600" fill="#3A423C">Education</text>
+    <text x="498" y="298" text-anchor="end" font-size="11.5" font-weight="700" fill="#0F1411">76</text>
+    <rect x="282" y="306" width="216" height="8" rx="4" fill="#ece9f6"/><rect x="282" y="306" width="164" height="8" rx="4" fill="url(#c_pbar)"/>
+  </g>
+</svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="background:var(--bg-2)">
+    <div class="wrap">
+      <div class="sec-head center"><span class="eyebrow">Core features</span><h2>Everything the hiring team needs</h2></div>
+      <div class="feat-grid">
+        <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><div><h3>Job Description Management</h3><p>Structured, reusable briefs that keep every role consistent and clear from day one.</p></div></div>
+        <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span><div><h3>Active Candidate Management</h3><p>Track status, notes and feedback for every candidate without losing context.</p></div></div>
+        <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><div><h3>Interview Orchestration</h3><p>Automated scheduling, reminders and routing so rounds run without constant chasing.</p></div></div>
+        <div class="feat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 5-6"/></svg></span><div><h3>Analytics and Insights</h3><p>GenieAI builds the dashboards your leadership asks for, instantly.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:40px 0 0">
+    <div class="cta-band"><div class="wrap"><h2>Upgrade from legacy systems to Screenit</h2><p>Continuous innovation keeps the platform aligned with market changes. Migrate in weeks and save cost.</p><span class="btn btn-accent" data-go="pricing">Get started</span></div></div>
+  </section>
+</div>
+
+<!-- ===================== IAAS ===================== -->
+<div class="page" id="page-iaas">
+  <section class="about-hero">
+    <div class="wrap">
+      <span class="eyebrow center" style="display:inline-flex">Interview as a Service (IaaS)</span>
+      <h1>Our experts handle interviews so your tech team builds innovation</h1>
+      <p>Get access to more than 3,000 marketplace interviewers. Screenit runs your rounds end to end, from scheduling to detailed feedback, so your engineers stay focused on the product.</p>
+      <div style="margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <span class="btn btn-accent" data-go="pricing">Try now</span>
+        <span class="btn btn-ghost" data-go="contact">Talk to sales</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="iaas-grid">
+        <div class="iaas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><h4>AI Interview Scheduling</h4></div>
+        <div class="iaas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></span><h4>Video Recorded</h4></div>
+        <div class="iaas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h4>Detailed Feedback</h4></div>
+        <div class="iaas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><h4>Code Test</h4></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="background:var(--bg-2)">
+    <div class="wrap">
+      <div class="split rev">
+        <div class="split-copy">
+          <span class="eyebrow">How it works</span>
+          <h2>Expert interviews, fully managed</h2>
+          <p>Share the role and the rest is handled. Screenit matches the right interviewer, schedules the session, records it, and returns a structured score and detailed feedback you can act on.</p>
+          <ul class="tick-list">
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>Matched to the right domain expert for every role.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>Recorded sessions for transparent, replayable review.</li>
+            <li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>Structured scoring you can compare across candidates.</li>
+          </ul>
+          <span class="btn btn-primary" data-go="contact">Book a demo</span>
+        </div>
+        <div class="split-media">
+          <div class="mock">
+            <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="crumb">interview / feedback report</span></div>
+            <div style="padding:24px">
+              <div class="dm-head"><div><h4>Interview report</h4><span style="font-size:13px;color:var(--muted)">Frontend Engineer round</span></div><span class="pill">Recommended</span></div>
+              <div style="margin-top:18px">
+                <div class="cand-row"><div class="cand-meta"><div class="nm">Problem solving</div></div><span class="score">9.0</span></div>
+                <div class="cand-row"><div class="cand-meta"><div class="nm">Code quality</div></div><span class="score">8.5</span></div>
+                <div class="cand-row"><div class="cand-meta"><div class="nm">Communication</div></div><span class="score">8.8</span></div>
+                <div class="cand-row"><div class="cand-meta"><div class="nm">Overall</div></div><span class="score">8.8</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:40px 0 0">
+    <div class="cta-band"><div class="wrap"><h2>Let experts run your next round</h2><p>3,000+ interviewers, ready when you are.</p><span class="btn btn-accent" data-go="contact">Get started</span></div></div>
+  </section>
+</div>
+
+<!-- ===================== ABOUT ===================== -->
+<div class="page" id="page-about">
+  <section class="about-hero">
+    <div class="wrap">
+      <span class="eyebrow center" style="display:inline-flex">About Us</span>
+      <h1>Bridging the gap between organisations, candidates and interviewers</h1>
+      <p>We came together to create a seamless, transparent hiring experience, built through the expertise of engineers, analysts and HR professionals, and empowered by AI.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="split">
+        <div class="split-copy">
+          <span class="eyebrow">Our focus</span>
+          <h2>The real ROI of hiring</h2>
+          <p>Screenit exists to bring measurable business outcomes through continuous support, ongoing innovation and deep industry expertise. We help teams move beyond simply tracking applicants to actively managing and improving how they hire.</p>
+          <p>That means less time lost to coordination, fewer mismatched hires, and decisions you can stand behind because they are backed by clear data.</p>
+        </div>
+        <div class="split-media">
+          <div class="stats" style="grid-template-columns:1fr 1fr;margin-top:0">
+            <div class="stat"><div class="big">3K+</div><div class="lbl">Marketplace interviewers</div></div>
+            <div class="stat"><div class="big">85%</div><div class="lbl">Less screening time</div></div>
+            <div class="stat"><div class="big">3x</div><div class="lbl">Faster quality matches</div></div>
+            <div class="stat"><div class="big">1</div><div class="lbl">Connected workflow</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="background:var(--bg-2)">
+    <div class="wrap">
+      <div class="sec-head center"><span class="eyebrow">What we value</span><h2>Principles that shape the product</h2></div>
+      <div class="val-grid">
+        <div class="val"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><h3>Transparency</h3><p>Every interview is recorded and scored so candidates and teams share one clear, honest view.</p></div>
+        <div class="val"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></span><h3>Efficiency</h3><p>We remove manual handoffs so teams spend time on people, not on coordinating logistics.</p></div>
+        <div class="val"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg></span><h3>Innovation</h3><p>Continuous product development keeps Screenit aligned with market changes and standards.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding:40px 0 0">
+    <div class="cta-band"><div class="wrap"><h2>Build a hiring process you trust</h2><p>See how Screenit brings your whole team onto one platform.</p><span class="btn btn-accent" data-go="contact">Book a demo</span></div></div>
+  </section>
+</div>
+
+<!-- ===================== PRICING ===================== -->
+<div class="page" id="page-pricing">
+  <section class="about-hero">
+    <div class="wrap">
+      <span class="eyebrow center" style="display:inline-flex">Pricing</span>
+      <h1>Simple plans that scale with your hiring</h1>
+      <p>Start with the platform, add expert interviews when you need them. Every plan includes candidate management and GenieAI reporting.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:40px">
+    <div class="wrap">
+      <div class="price-grid">
+        <div class="plan">
+          <span class="pbadge" style="background:var(--bg-2);color:var(--ink-soft)">Starter</span>
+          <div class="pname">Team</div>
+          <div class="pdesc">For small teams moving off spreadsheets into a real workflow.</div>
+          <div class="pcost">$0<small> / first role</small></div>
+          <ul class="pfeat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>Job description management</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>Active candidate management</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>Basic analytics dashboard</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>Up to 3 users</li>
+          </ul>
+          <span class="btn btn-ghost" data-go="contact">Get started</span>
+        </div>
+        <div class="plan feature">
+          <span class="pbadge">Most popular</span>
+          <div class="pname">Growth</div>
+          <div class="pdesc">The full Applicant Management System with AI orchestration.</div>
+          <div class="pcost">$49<small> / user / mo</small></div>
+          <ul class="pfeat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>Everything in Team</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>AI interview orchestration</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>GenieAI custom reports</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>Unlimited roles and users</li>
+          </ul>
+          <span class="btn btn-accent" data-go="contact">Start free trial</span>
+        </div>
+        <div class="plan">
+          <span class="pbadge" style="background:var(--bg-2);color:var(--ink-soft)">Enterprise</span>
+          <div class="pname">Scale</div>
+          <div class="pdesc">Platform plus Interview as a Service for high volume hiring.</div>
+          <div class="pcost">Custom</div>
+          <ul class="pfeat">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>Everything in Growth</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>3,000+ expert interviewers</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>Code tests and video review</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg>Dedicated support and migration</li>
+          </ul>
+          <span class="btn btn-ghost" data-go="contact">Contact sales</span>
+        </div>
+      </div>
+      <p class="center" style="color:var(--muted);font-size:14px;margin-top:26px">Prices shown are illustrative. Reach out for a quote tailored to your team.</p>
+    </div>
+  </section>
+
+  <section class="block" style="background:var(--bg-2);padding-top:30px">
+    <div class="wrap">
+      <div class="sec-head center"><span class="eyebrow">FAQs</span><h2>Pricing questions</h2></div>
+      <div class="faq" id="faq2">
+        <div class="qa"><button>Can I switch plans later?<span class="pm"></span></button><div class="ans"><p>Yes. You can move between plans as your hiring needs change, and Interview as a Service can be added to any plan when you need expert rounds.</p></div></div>
+        <div class="qa"><button>Is there a free way to try Screenit?<span class="pm"></span></button><div class="ans"><p>You can start with your first role at no cost on the Team plan, then upgrade once you are ready for AI orchestration and GenieAI reports.</p></div></div>
+        <div class="qa"><button>How does Interview as a Service get billed?<span class="pm"></span></button><div class="ans"><p>IaaS is available on the Scale plan and is quoted based on volume and role types. Contact sales for details that fit your hiring plan.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== CONTACT ===================== -->
+<div class="page" id="page-contact">
+  <section class="about-hero" style="padding-bottom:10px">
+    <div class="wrap">
+      <span class="eyebrow center" style="display:inline-flex">Contact Us</span>
+      <h1>Let us transform your recruitment strategy</h1>
+      <p>Tell us about your hiring needs and our team will show you how Screenit fits your workflow.</p>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:30px">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="cinfo">
+          <div class="ci"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg></span><div><b>Email</b><span>sales@screenit.io</span></div></div>
+          <div class="ci"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span><div><b>Office</b><span>Screenit Labs LLC<br>30 North Gould Street<br>Sheridan, WY 82801</span></div></div>
+          <div class="ci"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.96.72 2.88a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.11-.45c.92.35 1.88.59 2.88.72A2 2 0 0 1 22 16.92z"/></svg></span><div><b>WhatsApp</b><span>+91 63747 14431</span></div></div>
+          <div class="ci" style="border-bottom:0"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span><div><b>Support hours</b><span>Monday to Friday, 9am to 6pm</span></div></div>
+        </div>
+
+        <div class="form">
+          <h3 style="font-size:22px;margin-bottom:6px">Request a demo</h3>
+          <p style="color:var(--muted);font-size:14px;margin-bottom:20px">Discover how Screenit can streamline your interview process.</p>
+          <div class="row2">
+            <div class="field"><label>Company name</label><input type="text" placeholder="Acme Inc."></div>
+            <div class="field"><label>Your name</label><input type="text" placeholder="Jane Doe"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Official email</label><input type="email" placeholder="jane@acme.com"></div>
+            <div class="field"><label>Mobile number</label><input type="tel" placeholder="+1 555 000 1234"></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label>Industry</label>
+              <select>
+                <option>Select yours</option><option>Consultancy</option><option>Human Resources</option>
+                <option>Telecommunications</option><option>Computer Hardware and Equipment</option>
+                <option>Hospital and Healthcare</option><option>Medical Equipment and Supplies</option>
+                <option>Pharmaceutical</option><option>Education and Training</option><option>Others</option>
+              </select>
+            </div>
+            <div class="field"><label>Designation</label><input type="text" placeholder="Head of Talent"></div>
+          </div>
+          <div class="field"><label>How can we help?</label><textarea rows="3" placeholder="Tell us about your hiring needs"></textarea></div>
+          <p class="note">By submitting, you agree to our Terms and Conditions and confirm you have read our Privacy Policy.</p>
+          <span class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px" onclick="alert('Demo request submitted. This is a static preview.')">Submit request</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- ===================== LOGIN ===================== -->
+<div class="page" id="page-login">
+  <div class="login-wrap">
+    <aside class="login-aside">
+      <div class="la-in">
+        <span class="brand-logo brand-logo--light" style="width:138px;height:62px"></span>
+        <h2>Welcome back</h2>
+        <p class="la-sub">Sign in to manage roles, run AI voice interviews, and decide on candidates with clarity.</p>
+        <div class="la-illus">
+            <svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AI hiring illustration">
+              <circle cx="120" cy="150" r="70" fill="rgba(255,255,255,.07)"/>
+              <circle cx="300" cy="120" r="86" fill="rgba(255,255,255,.06)"/>
+              <line x1="150" y1="150" x2="270" y2="130" stroke="rgba(255,255,255,.4)" stroke-width="2" stroke-dasharray="3 7"/>
+              <!-- candidate -->
+              <circle cx="120" cy="150" r="40" fill="rgba(255,255,255,.12)" stroke="#fff" stroke-width="2"/>
+              <circle cx="120" cy="138" r="13" fill="#fff"/>
+              <path d="M99 174c2-13 10-19 21-19s19 6 21 19z" fill="#fff"/>
+              <!-- waveform -->
+              <rect class="wf" x="180" y="128" width="8" height="44" rx="4" fill="#fff" style="animation-delay:0s"/>
+              <rect class="wf" x="198" y="116" width="8" height="68" rx="4" fill="#cdb8ff" style="animation-delay:.15s"/>
+              <rect class="wf" x="216" y="124" width="8" height="52" rx="4" fill="#fff" style="animation-delay:.3s"/>
+              <rect class="wf" x="234" y="110" width="8" height="80" rx="4" fill="#cdb8ff" style="animation-delay:.45s"/>
+              <!-- AI orb -->
+              <circle class="orb-pulse" cx="300" cy="130" r="56" fill="#fff"/>
+              <circle cx="300" cy="130" r="38" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="2"/>
+              <path d="M300 112l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff"/>
+              <!-- match card -->
+              <rect x="246" y="206" width="132" height="42" rx="12" fill="#fff"/>
+              <text x="266" y="224" font-family="Hanken Grotesk,sans-serif" font-size="11" font-weight="600" fill="#6B736C">MATCH SCORE</text>
+              <text x="266" y="240" font-family="Bricolage Grotesque,sans-serif" font-size="16" font-weight="800" fill="#5617eb">96% fit</text>
+            </svg>
+</div>
+        <ul class="la-ticks">
+          <li><span class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>AI voice interviews with automated scoring</li>
+          <li><span class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>3,000+ expert interviewers on demand</li>
+          <li><span class="tk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l4 4 10-10"/></svg></span>GenieAI reports built from a simple prompt</li>
+        </ul>
+      </div>
+    </aside>
+    <div class="login-main">
+      <div class="login-card">
+        <span class="brand-logo lc-logo" style="width:92px;height:42px"></span>
+        <h3>Sign in to Screenit</h3>
+        <p class="lc-sub">Welcome back. Please enter your details.</p>
+        <div class="login-tabs">
+          <button class="login-tab active" data-login-tab>AMS Login</button>
+          <button class="login-tab" data-login-tab>IaaS Login</button>
+        </div>
+        <div class="field"><label>Work email</label><input type="email" placeholder="you@company.com"></div>
+        <div class="field"><label>Password</label><input type="password" placeholder="Enter your password"></div>
+        <div class="lc-row">
+          <label><input type="checkbox" style="width:auto"> Remember me</label>
+          <a onclick="return false">Forgot password?</a>
+        </div>
+        <span class="btn btn-accent" style="width:100%;justify-content:center" onclick="alert('Static preview. Sign in is not wired up.')">Sign in</span>
+        <div class="lc-div">or</div>
+        <span class="btn btn-sso" onclick="return false">
+          <svg viewBox="0 0 24 24" width="17" height="17"><path fill="#4285F4" d="M21.6 12.2c0-.64-.06-1.25-.16-1.84H12v3.48h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.23c1.89-1.74 2.99-4.3 2.99-7.16z"/><path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.62-2.43l-3.23-2.5c-.9.6-2.05.96-3.39.96-2.6 0-4.8-1.76-5.59-4.12H3.07v2.58A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.41 13.91A6 6 0 0 1 6.09 12c0-.66.11-1.31.32-1.91V7.51H3.07A10 10 0 0 0 2 12c0 1.61.39 3.14 1.07 4.49z"/><path fill="#EA4335" d="M12 5.98c1.47 0 2.79.51 3.83 1.5l2.87-2.87C16.95 2.99 14.7 2 12 2A10 10 0 0 0 3.07 7.51l3.34 2.58C7.2 7.74 9.4 5.98 12 5.98z"/></svg>
+          Continue with Google
+        </span>
+        <p class="lc-foot">New to Screenit? <a data-go="contact">Book a demo</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft-top">
+      <div>
+        <a class="logo" data-go="home"><span class="brand-logo brand-logo--light" style="width:96px;height:44px"></span></a>
+        <p class="ft-blurb">We came together to bridge the gap between organisations, candidates and interviewers, creating a seamless, transparent hiring experience.</p>
+        <div class="ft-soc">
+          <a aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.34 18V10H5.67v8zM7 8.5A1.5 1.5 0 1 0 7 5.5a1.5 1.5 0 0 0 0 3zM18.34 18v-4.4c0-2.36-1.26-3.46-2.94-3.46a2.54 2.54 0 0 0-2.3 1.26V10h-2.67v8h2.67v-4.23c0-1.12.21-2.2 1.6-2.2s1.37 1.28 1.37 2.27V18z"/></svg></a>
+          <a aria-label="Twitter"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.3 8.34L23 22h-6.6l-5.18-6.78L5.3 22H2l7.8-8.93L1.3 2h6.77l4.68 6.2zm-1.16 18h1.7L7.4 3.9H5.6z"/></svg></a>
+          <a aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+          <a aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Screenit</h5>
+        <ul>
+          <li><a data-go="about">About Us</a></li>
+          <li><a data-go="home">Blog</a></li>
+          <li><a data-go="contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Solutions</h5>
+        <ul>
+          <li><a data-go="platform">Interview Platform</a></li>
+          <li><a data-go="iaas">Interview as a Service</a></li>
+          <li><a data-go="pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Connect</h5>
+        <p class="ft-addr">Screenit Labs LLC<br>30 North Gould Street<br>Sheridan, WY 82801</p>
+        <p class="ft-addr" style="margin-top:10px">sales@screenit.io</p>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 Screenit. All Rights Reserved.</span>
+      <span>Terms and Conditions · Privacy Policy</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="#" aria-label="WhatsApp" onclick="return false;">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2zm5.6 14.2c-.24.66-1.4 1.27-1.94 1.3-.5.05-1.13.07-1.83-.11a8.7 8.7 0 0 1-1.66-.62 9.7 9.7 0 0 1-3.7-3.27c-.27-.4-.97-1.3-.97-2.48s.62-1.76.84-2c.22-.24.48-.3.64-.3l.46.01c.15 0 .35-.06.54.41l.66 1.6c.05.11.09.24.01.39l-.25.4c-.12.16-.25.36-.36.48-.12.12-.24.26-.1.5.13.24.6.98 1.28 1.59.88.78 1.62 1.02 1.86 1.14.24.12.38.1.52-.06l.78-.91c.16-.2.33-.16.54-.09l1.55.73c.24.12.4.18.46.27.05.1.05.55-.19 1.2z"/></svg>
+</a>
+
+<script>
+(function(){
+  // routing
+  function go(page){
+    document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active')});
+    var el=document.getElementById('page-'+page);
+    if(el){el.classList.add('active')}
+    window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+    var ft=document.querySelector('footer.ft');var wa=document.querySelector('.float-wa');
+    if(ft)ft.style.display=(page==='login')?'none':'';
+    if(wa)wa.style.display=(page==='login')?'none':'';
+    closeMobile();
+    runBars();
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-go]');
+    if(t){e.preventDefault();go(t.getAttribute('data-go'))}
+  });
+
+  // nav scrolled state
+  var nav=document.getElementById('nav');
+  window.addEventListener('scroll',function(){
+    nav.classList.toggle('scrolled',window.scrollY>10);
+  });
+
+  // mobile menu
+  var burger=document.getElementById('burger');
+  var mm=document.getElementById('mobileMenu');
+  function closeMobile(){mm.classList.remove('open')}
+  burger.addEventListener('click',function(){mm.classList.toggle('open')});
+
+  // faq accordion
+  document.querySelectorAll('.qa button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var qa=b.parentElement;
+      var ans=qa.querySelector('.ans');
+      var open=qa.classList.contains('open');
+      qa.parentElement.querySelectorAll('.qa').forEach(function(x){
+        x.classList.remove('open');x.querySelector('.ans').style.maxHeight=null;
+      });
+      if(!open){qa.classList.add('open');ans.style.maxHeight=ans.scrollHeight+'px'}
+    });
+  });
+
+  // animate bars on view
+  function runBars(){
+    document.querySelectorAll('.bars .bar,.gchart .bar').forEach(function(bar){
+      var h=bar.style.height;bar.style.height='0%';
+      requestAnimationFrame(function(){
+        setTimeout(function(){bar.style.height=h},80);
+      });
+    });
+  }
+  runBars();
+
+  // login tab switch
+  document.querySelectorAll('[data-login-tab]').forEach(function(t){
+    t.addEventListener('click',function(){
+      document.querySelectorAll('[data-login-tab]').forEach(function(x){x.classList.remove('active')});
+      t.classList.add('active');
+    });
+  });
+})();
+</script>
+</body>
+</html>
